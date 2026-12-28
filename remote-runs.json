@@ -1,0 +1,88 @@
+[
+  {
+    "trial": 0,
+    "mode": "split_local",
+    "method": "sparse2sym",
+    "seconds": 123.390516579,
+    "metrics": {
+      "requests": 128,
+      "bytes": 221446144,
+      "http_seconds": 35.40164355500002,
+      "absent_requests": 4,
+      "http_error_bytes": 1604
+    },
+    "caches": [
+      {},
+      {
+        "misses": 64,
+        "peak_bytes": 5505024,
+        "hits": 412,
+        "evictions": 48
+      },
+      {
+        "misses": 64,
+        "peak_bytes": 5505024,
+        "hits": 412,
+        "evictions": 48
+      }
+    ],
+    "peak_cache_bytes_sum": 11010048,
+    "opened_stores": 3,
+    "float_sha256": "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959",
+    "tiff_sha256": "fcf1a0abc6cbbd2b65ce5f9f1adf60a2ff1669e5f04bddfdef0d6dc9f1e6ef76",
+    "prefix": "remote-0-split_local"
+  },
+  {
+    "trial": 1,
+    "mode": "fused",
+    "method": "sparse2fused",
+    "seconds": 99.76929605100003,
+    "metrics": {
+      "requests": 64,
+      "bytes": 110723072,
+      "http_seconds": 20.669338392000043,
+      "absent_requests": 2,
+      "http_error_bytes": 762
+    },
+    "caches": [
+      {},
+      {
+        "misses": 64,
+        "peak_bytes": 5505024,
+        "hits": 412,
+        "evictions": 48
+      }
+    ],
+    "peak_cache_bytes_sum": 5505024,
+    "opened_stores": 2,
+    "float_sha256": "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959",
+    "tiff_sha256": "fcf1a0abc6cbbd2b65ce5f9f1adf60a2ff1669e5f04bddfdef0d6dc9f1e6ef76",
+    "prefix": "remote-1-fused"
+  },
+  {
+    "trial": 2,
+    "mode": "split_shared",
+    "method": "sparse2sym",
+    "seconds": 106.68565482700001,
+    "metrics": {
+      "requests": 64,
+      "bytes": 110723072,
+      "http_seconds": 20.235687103000146,
+      "absent_requests": 2,
+      "http_error_bytes": 802
+    },
+    "caches": [
+      {
+        "misses": 64,
+        "peak_bytes": 5505024,
+        "hits": 888,
+        "evictions": 48
+      }
+    ],
+    "peak_cache_bytes_sum": 5505024,
+    "opened_stores": 3,
+    "float_sha256": "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959",
+    "tiff_sha256": "fcf1a0abc6cbbd2b65ce5f9f1adf60a2ff1669e5f04bddfdef0d6dc9f1e6ef76",
+    "prefix": "remote-2-split_shared"
+  }
+]

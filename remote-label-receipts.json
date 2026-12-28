@@ -1,0 +1,50 @@
+{
+  "pixels": 297979,
+  "positive": 33702,
+  "negative": 264277,
+  "receipts": {
+    "inklabels": [
+      {
+        "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/inklabels.zarr/2/zarr.json",
+        "path": "source-meta/inklabels-2_zarr.json",
+        "sha256": "93b80ecf0be5989dd05f1982e9ff47d3bbf8644ce20de75fbac3b28fe73f2c87",
+        "bytes": 1214
+      },
+      {
+        "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/inklabels.zarr/2/c/0/0",
+        "path": "raw/inklabels-l2-shard",
+        "sha256": "a358449405e494e5aeb8906e0793f8dec741a60dbb26fa4bc58d05c6220a7923",
+        "bytes": 10381
+      }
+    ],
+    "supervision": [
+      {
+        "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr/2/zarr.json",
+        "path": "source-meta/supervision-2_zarr.json",
+        "sha256": "93b80ecf0be5989dd05f1982e9ff47d3bbf8644ce20de75fbac3b28fe73f2c87",
+        "bytes": 1214
+      },
+      {
+        "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr/2/c/0/0",
+        "path": "raw/supervision-l2-shard",
+        "sha256": "81ae85d1cb7db283791aca23647004f12f66d2479d14dbb364869d559fc2347e",
+        "bytes": 8634
+      }
+    ],
+    "validation": [
+      {
+        "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/validation.zarr/2/zarr.json",
+        "path": "source-meta/validation-2_zarr.json",
+        "sha256": "93b80ecf0be5989dd05f1982e9ff47d3bbf8644ce20de75fbac3b28fe73f2c87",
+        "bytes": 1214
+      },
+      {
+        "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/validation.zarr/2/c/0/0",
+        "path": "raw/validation-l2-shard",
+        "sha256": "187e3a38000ed3f469d774de882caa8d25f18a676b3f499a41e3452cbc1015f7",
+        "bytes": 10631
+      }
+    ]
+  },
+  "note": "matching official 20260918 reference at L2, exact source hash; no use in source or prediction"
+}

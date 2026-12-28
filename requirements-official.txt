@@ -1,0 +1,13 @@
+# Torch CPU 2.16.0 from official CPU index, install separately.
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+tifffile==2026.12.12
+imagecodecs==2026.11.11
+zarr==2.18.7
+numcodecs==0.15.1
+asciitree==1.0.0
+fasteners==0.20
+deprecated==3.0.1
+wrapt==2.5.2
+tqdm==4.70.2

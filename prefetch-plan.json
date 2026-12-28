@@ -1,0 +1,6 @@
+{
+ "frozen_utc":"2026-12-28T11:18:30Z",
+ "relationship":"Secondary experimental remote read-ahead; before completed remote timing comparisons. Same frozen ROI and forward model weights/order, exact V8 fused output required. No labels or prediction values used in prefetch.",
+ "policy":"One shared 16-chunk prepared LRU (5.5 MB); at each official dataset tile request, prefetch current and next 2 tile footprints with max 4 pending, max 2 worker threads, keyed by native chunk. Futures deduplicated and consumed only by identical reads. Cache remains read-only. Never fetch outside ROI; no output change.",
+ "comparison":"Compare actual remote warmed end-to-end including pooling/HTTP and official inference+TIFF. Fixed baseline split with shared 16-chunk LRU and fused synchronous 16-chunk cache, not naïve baseline alone. 1 or 2 trials time permitting. Gate exact float and uint8 output vs synchronous fused, unchanged source payload count and >=10% wall reduction vs fair shared cached baseline. Disclose observed timing and pending fetch overhead. No GPU or whole scroll extrapolation."
+}

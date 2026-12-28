@@ -1,0 +1,146 @@
+[
+  {
+    "path": "upstream/vesuvius/src/vesuvius/image_proc/intensity/normalization.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/vesuvius/src/vesuvius/image_proc/intensity/normalization.py",
+    "sha256": "61727be786424da9dc95117ab90a20b1044b37a7443daa7653e7e9d3efe895a2",
+    "bytes": 7647
+  },
+  {
+    "path": "upstream/vesuvius/src/vesuvius/models/build/activations.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/vesuvius/src/vesuvius/models/build/activations.py",
+    "sha256": "84bf263acf131433c2d77a0f86e7a4d03c8ecd79e842962d35a7596603541000",
+    "bytes": 4158
+  },
+  {
+    "path": "upstream/vesuvius/src/vesuvius/models/build/decoder.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/vesuvius/src/vesuvius/models/build/decoder.py",
+    "sha256": "1549a1d59396fa6c0c983c59ec98557b69f93b47a6312d0e0c470132bcbcdd72",
+    "bytes": 10817
+  },
+  {
+    "path": "upstream/vesuvius/src/vesuvius/models/build/simple_conv_blocks.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/vesuvius/src/vesuvius/models/build/simple_conv_blocks.py",
+    "sha256": "44db0cd8811613a1b6d2788a279d07b381b90604a8c8966e0b481424b890ea51",
+    "bytes": 6400
+  },
+  {
+    "path": "upstream/vesuvius/src/vesuvius/models/build/primus_wrapper.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/vesuvius/src/vesuvius/models/build/primus_wrapper.py",
+    "sha256": "6089fc60b014997f3cf3a9906fbe093cbb06385373acf6a7c0d3602b143c1743",
+    "bytes": 16706
+  },
+  {
+    "path": "upstream/vesuvius/src/vesuvius/models/build/encoder.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/vesuvius/src/vesuvius/models/build/encoder.py",
+    "sha256": "a0c7375c50934e3beb4333e395338f85c795cd64c9ec6e614bc171b0b89c9c47",
+    "bytes": 7416
+  },
+  {
+    "path": "upstream/vesuvius/src/vesuvius/models/build/build_network_from_config.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/vesuvius/src/vesuvius/models/build/build_network_from_config.py",
+    "sha256": "5034f4ec2077248013e2d9b12c2098ca33213ccb886e58779255c4fbadf10b15",
+    "bytes": 55559
+  },
+  {
+    "path": "upstream/vesuvius/src/vesuvius/models/build/resblocks.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/vesuvius/src/vesuvius/models/build/resblocks.py",
+    "sha256": "32b1b014e824b96109788a5209e70a6be1bbb062ac9efbc67dda0cf086e7065a",
+    "bytes": 20837
+  },
+  {
+    "path": "upstream/vesuvius/src/vesuvius/models/build/__init__.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/vesuvius/src/vesuvius/models/build/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "upstream/vesuvius/src/vesuvius/models/utilities/utils.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/vesuvius/src/vesuvius/models/utilities/utils.py",
+    "sha256": "63ba098067e263618b01f21d790f7817a8b7e23863d9ca463cd5a69070838571",
+    "bytes": 20679
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/__init__.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "upstream/ink-detection/scripts/prepare_9um_isotropic_input.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/scripts/prepare_9um_isotropic_input.py",
+    "sha256": "3afff4f240ff6e09227502f3158af2b9d90888e9e646a388d41477a912dd01af",
+    "bytes": 4040
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/inference/infer.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/inference/infer.py",
+    "sha256": "bfe6b3071c36f664d290f7a99b3294984250ea61a710b96138a0ee41dc1d28a8",
+    "bytes": 73498
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/common/__init__.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/common/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/common/common.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/common/common.py",
+    "sha256": "c5f5fb29ed1f354e06876d0e9a8788a593016cc3834cfff116a73f4c30daada2",
+    "bytes": 9181
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/models/hybrid_3d2d.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/models/hybrid_3d2d.py",
+    "sha256": "6d160c95353b231db0376d463588b099a7fe41aac88ede5783ce40b16f48b14f",
+    "bytes": 3022
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/models/input_padding.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/models/input_padding.py",
+    "sha256": "93d336c6e7d331eb5c0e33ae2888cc5c900bd8c1c2a7d85d7890047ba35c7d1e",
+    "bytes": 1107
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/models/resnet3d.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/models/resnet3d.py",
+    "sha256": "8878a00c97038d5f927b4b4a7b00ba39ddc0dce523f0444936268fa6bc75a886",
+    "bytes": 12087
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/models/__init__.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/models/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/models/load_checkpoint.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/models/load_checkpoint.py",
+    "sha256": "b179e9bd4e57bd9384082fda4b23278aec5562b97c0fb851849a84de7437fa1f",
+    "bytes": 3079
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/models/standard_unet_64x256x256.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/models/standard_unet_64x256x256.py",
+    "sha256": "8b39c44bcb5ef375a5251a84b4fbc06bb13442e28819a42bb0372baf065bcae6",
+    "bytes": 19440
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/models/make_model.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/models/make_model.py",
+    "sha256": "58e021ac7f237057a7e7174f67fd5d4aab7ce9964c6351ba4096614fad020b79",
+    "bytes": 8061
+  },
+  {
+    "path": "upstream/ink-detection/koine_machines/inference/container/models/__init__.py",
+    "url": "https://raw.githubusercontent.com/ScrollPrize/villa/47a9c37f6f8e99afdab47bb46ad425aa726f5dc0/ink-detection/koine_machines/inference/container/models/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "step-075000.pth",
+    "url": "https://huggingface.co/scrollprize/ink_9um/resolve/7109667e2607db1b90c37c8b09cb876ea7fe7bb1/hybrid_3d2d-seed42/step-075000.pth",
+    "sha256": "e635558ae6a1a807a7e5ec1e83adfd45bc3c0ac53883ea43f1d4e085d62a9cab",
+    "bytes": 138360039
+  }
+]

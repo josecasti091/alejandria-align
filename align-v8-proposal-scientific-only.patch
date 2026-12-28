@@ -1,0 +1,231 @@
+--- a/ink-detection/koine_machines/inference/infer.py
++++ b/ink-detection/koine_machines/inference/infer.py
+@@ -445,6 +445,11 @@
+             "overlap, Hann otherwise."
+         ),
+     )
++    # Experimental opt-in only: normal single-window default remains unchanged.
++    parser.add_argument("--align-depth-ensemble", choices=("single", "dense5", "sparse2sym", "sparse2fused", "sparse2batch"), default="single",
++                        help="ALIGN experiment: 21 pooled layers, central five 17-plane windows or two symmetric windows.")
++    parser.add_argument("--align-float-output", type=Path, default=None,
++                        help="Optional unquantized probability TIFF sidecar for bounded research crops.")
+     parser.add_argument("--layer-start", type=int, default=None)
+     parser.add_argument("--layer-end", type=int, default=None)
+     parser.add_argument("--batch-size", type=int, default=1)
+@@ -483,6 +488,15 @@
+     parser.add_argument("--no-compile", dest="compile_model", action="store_false")
+     parser.set_defaults(compile_model=True)
+     args = parser.parse_args(argv)
++    if args.align_depth_ensemble != "single":
++        if args.layer_start is not None or args.layer_end is not None:
++            parser.error("--align-depth-ensemble requires the complete 21-layer source")
++        if args.tta_mirror:
++            parser.error("--align-depth-ensemble experimental mode does not mix mirror TTA")
++        if args.direction == "both" or args.folder is not None:
++            parser.error("--align-depth-ensemble requires explicitly one direction and one source")
++    if args.align_float_output is not None and (args.direction == "both" or args.folder is not None):
++        parser.error("float sidecar requires one direction and one source")
+     if args.tta_batch_size is not None and int(args.tta_batch_size) <= 0:
+         parser.error("--tta-batch-size must be a positive integer")
+     if int(args.prefetch_factor) <= 0:
+@@ -1100,6 +1114,77 @@
+         return image, meta
+ 
+ 
++def align_window_indices(depth: int, in_chans: int, direction: str, mode: str) -> tuple[np.ndarray, ...]:
++    """Use real contiguous windows; never silently pad or extrapolate depth."""
++    if (depth, in_chans) != (21, 17) or direction not in ("forward", "reverse"):
++        raise ValueError("ALIGN requires 21 pooled layers, 17 model layers, and one explicit direction")
++    if mode not in ("dense5", "sparse2sym", "sparse2fused", "sparse2batch"):
++        raise ValueError("Unsupported ensemble")
++    seq = np.arange(depth, dtype=np.int64)
++    if direction == "reverse":
++        seq = seq[::-1]
++    starts = (0, 1, 2, 3, 4) if mode == "dense5" else (1, 3)
++    return tuple(seq[start:start+in_chans].copy() for start in starts)
++
++
++class AlignDepthDataset(Dataset):
++    """Keep official read/normalization per window, stack along E only."""
++    def __init__(self, datasets: Sequence[OmeZarrBlockDataset]):
++        self.datasets = tuple(datasets)
++        if len(self.datasets) not in (2, 5) or len(set(map(len, self.datasets))) != 1:
++            raise ValueError("Unexpected ensemble dataset")
++    def __len__(self):
++        return len(self.datasets[0])
++    def __getitem__(self, index):
++        items = [dataset[index] for dataset in self.datasets]
++        images = torch.stack([item[0] for item in items], dim=0)
++        meta = items[0][1].clone()
++        if any(not torch.equal(meta[:4], item[1][:4]) for item in items[1:]):
++            raise RuntimeError("Different spatial windows across ensemble")
++        # A patch is eligible if any selected real depth window contains content.
++        meta[4] = int(any(bool(item[1][4]) for item in items))
++        return images, meta
++
++
++class AlignFusedDepthDataset(Dataset):
++    """Equivalent V7 normalized windows from one contiguous official Zarr read.
++    This is read fusion only: official normalization remains separate per window.
++    Optional batching changes number of model dispatches, not sample count.
++    """
++    def __init__(self, *, reader, blocks, patch_size, preprocessing, sequences):
++        self.reader=reader
++        self.blocks=list(blocks)
++        self.patch_size=int(patch_size)
++        self.preprocessing=preprocessing
++        self.sequences=tuple(np.array(seq,dtype=np.int64) for seq in sequences)
++        lookup={int(z):i for i,z in enumerate(reader.layer_indices)}
++        self.indices=tuple(np.array([lookup[int(z)] for z in seq],dtype=np.int64) for seq in self.sequences)
++        if len(self.indices)!=2 or any(len(idx)!=17 or not np.all(np.diff(idx)==1) for idx in self.indices):
++            raise ValueError("V8 requires two real contiguous windows")
++    def __len__(self):
++        return len(self.blocks)
++    def __getitem__(self,index):
++        block=self.blocks[index]
++        raw=self.reader.read(block.y0,block.x0,self.patch_size,self.patch_size)
++        images=[]
++        nonempty=False
++        for indices in self.indices:
++            patch=raw[...,int(indices[0]):int(indices[-1])+1]
++            nonempty=nonempty or bool(patch.any())
++            patch=np.moveaxis(patch,-1,0)
++            if self.preprocessing=="tifxyz_robust":
++                from vesuvius.image_proc.intensity.normalization import normalize_robust
++                # Explicit copy: same contiguous memory layout as official separate read,
++                # independently normalized for each window, without aliasing union source.
++                patch=normalize_robust(np.moveaxis(np.moveaxis(patch,0,-1).copy(order="C"), -1, 0))
++            else:
++                patch=np.ascontiguousarray(patch,dtype=np.float32)
++                patch*=1.0/255.0
++            images.append(torch.from_numpy(patch).unsqueeze(0))
++        meta=torch.tensor([block.y0,block.x0,block.valid_h,block.valid_w,int(nonempty)],dtype=torch.int64)
++        return torch.stack(images,dim=0),meta
++
++
+ def load_checkpoint_payload(checkpoint_path: Path | str) -> Any:
+     try:
+         return torch.load(str(checkpoint_path), map_location="cpu", weights_only=False)
+@@ -1471,6 +1556,7 @@
+     amp_dtype: torch.dtype | None = None,
+     tta_axes: Sequence[int] = (),
+     tta_batch_size: int | None = None,
++    align_batched: bool = False,
+ ) -> None:
+     autocast_enabled = bool(amp and device.type == "cuda")
+     logged_resize = False
+@@ -1502,6 +1588,9 @@
+         if autocast_enabled
+         else nullcontext()
+     )
++    align_forward_calls = 0
++    align_sample_count = 0
++    align_patch_count = 0
+     with torch.inference_mode(), amp_context:
+         for images, meta in tqdm(loader, desc="Infer", unit="block"):
+             # Array-level inputs (for example ``surface-volume.zarr/0``) cannot
+@@ -1513,7 +1602,27 @@
+             images = images[keep]
+             meta = meta[keep]
+             images = images.to(device, non_blocking=True)
+-            if tta_axes:
++            align_patch_count += int(images.shape[0])
++            if images.ndim == 6:  # [B,E,C,Z,H,W], opt-in only
++                if tta_axes:
++                    raise ValueError("ALIGN cannot combine this experimental depth schedule with mirror TTA")
++                b,e=int(images.shape[0]),int(images.shape[1])
++                align_sample_count+=b*e
++                if align_batched:
++                    align_forward_calls+=1
++                    logits=model(images.reshape(b*e,*images.shape[2:]))
++                    probs_t,logged_resize=logits_to_probabilities(logits,image_hw=tuple(int(v) for v in images.shape[-2:]),logged_resize=logged_resize)
++                    probs_t=probs_t.reshape(b,e,*probs_t.shape[1:]).mean(dim=1)
++                else:
++                    values = []
++                    for index in range(images.shape[1]):
++                        align_forward_calls += 1
++                        logits = model(images[:, index])
++                        prob, logged_resize = logits_to_probabilities(
++                            logits, image_hw=tuple(int(v) for v in images.shape[-2:]), logged_resize=logged_resize)
++                        values.append(prob)
++                    probs_t = torch.stack(values, dim=0).mean(dim=0)
++            elif tta_axes:
+                 probs_t, logged_resize = predict_with_mirror_tta(
+                     model,
+                     images,
+@@ -1522,6 +1631,8 @@
+                     logged_resize=logged_resize,
+                 )
+             else:
++                align_forward_calls+=1
++                align_sample_count+=int(images.shape[0])
+                 logits = model(images)
+                 probs_t, logged_resize = logits_to_probabilities(
+                     logits,
+@@ -1546,6 +1657,9 @@
+                     tile=tile,
+                     tile_weights=tile_weights,
+                 )
++    if align_forward_calls:
++        LOGGER.info("ALIGN CNN forward calls=%d", align_forward_calls)
++        LOGGER.info("ALIGN model samples=%d occupied patches=%d",align_sample_count,align_patch_count)
+ 
+ 
+ def iter_probability_tiles(prob_sum_store, weight_sum_store, tile_shape: tuple[int, int]) -> Iterator[np.ndarray]:
+@@ -1744,6 +1858,30 @@
+         patch_size=patch_size,
+         preprocessing=configured_model.preprocessing,
+     )
++    align_mode = str(getattr(args, "align_depth_ensemble", "single"))
++    if align_mode != "single":
++        sequences = align_window_indices(depth, in_chans, layer_direction, align_mode)
++        LOGGER.info("ALIGN real contiguous source layer windows=%s", [a.tolist() for a in sequences])
++        if align_mode in ("sparse2fused", "sparse2batch"):
++            union_seq=np.arange(21,dtype=np.int64)[1:20]
++            if layer_direction=="reverse":
++                union_seq=union_seq[::-1].copy()
++            shared_reader=OmeZarrPatchReader(input_path=input_zarr,resolution=resolution,
++                depth_axis_first=depth_axis_first,height=height,width=width,
++                layer_indices=union_seq,output_depth=19,preprocessing=configured_model.preprocessing)
++            dataset=AlignFusedDepthDataset(reader=shared_reader,blocks=blocks,
++                patch_size=patch_size,preprocessing=configured_model.preprocessing,sequences=sequences)
++            LOGGER.info("ALIGN fused Zarr depth reads: 1 per candidate tile; depth=19, tiles=%d",len(dataset))
++        else:
++            datasets = []
++            for seq in sequences:
++                window_reader = OmeZarrPatchReader(
++                    input_path=input_zarr, resolution=resolution, depth_axis_first=depth_axis_first,
++                    height=height, width=width, layer_indices=seq, output_depth=in_chans,
++                    preprocessing=configured_model.preprocessing)
++                datasets.append(OmeZarrBlockDataset(reader=window_reader, blocks=blocks,
++                                                    patch_size=patch_size, preprocessing=configured_model.preprocessing))
++            dataset = AlignDepthDataset(datasets)
+     effective_batch_size = int(args.batch_size) * max(1, len(requested_gpu_ids))
+     if len(requested_gpu_ids) > 1:
+         LOGGER.info(
+@@ -1813,12 +1951,25 @@
+                 amp_dtype=configured_model.amp_dtype,
+                 tta_axes=tta_axes,
+                 tta_batch_size=args.tta_batch_size,
++                align_batched=align_mode=="sparse2batch",
+             )
+             accumulator.flush_remaining()
+         else:
+             LOGGER.warning("No occupied blocks were found. Writing an all-zero output.")
+ 
+         write_output_tiff(prob_sum_store, weight_sum_store, output_tiff, tiff_tile_shape)
++        float_output = getattr(args, "align_float_output", None)
++        if float_output is not None:
++            # float sidecar is bounded to avoid allocating whole-scroll arrays.
++            if height * width > 4_194_304:
++                raise ValueError("Float diagnostic is restricted to bounded research crops")
++            prob = np.asarray(prob_sum_store[:], dtype=np.float32)
++            weights = np.asarray(weight_sum_store[:], dtype=np.float32)
++            np.divide(prob, weights, out=prob, where=weights > 1e-6)
++            np.clip(prob, 0.0, 1.0, out=prob)
++            if not np.isfinite(prob).all():
++                raise ValueError("Nonfinite probability map")
++            tifffile.imwrite(str(float_output), prob, dtype=np.float32, metadata=None)
+         LOGGER.info("Wrote %s", output_tiff)
+     finally:
+         shutil.rmtree(temp_parent, ignore_errors=True)

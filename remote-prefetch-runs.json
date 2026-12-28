@@ -1,0 +1,32 @@
+[
+  {
+    "trial": 0,
+    "mode": "fused_prefetch",
+    "method": "sparse2fused",
+    "seconds": 83.69898887599993,
+    "metrics": {
+      "requests": 64,
+      "bytes": 110723072,
+      "http_seconds": 28.348453053999492,
+      "absent_requests": 2,
+      "http_error_bytes": 802
+    },
+    "caches": [
+      {
+        "prefetch_submitted": 64,
+        "peak_pending": 2,
+        "prefetch_used": 64,
+        "misses": 64,
+        "peak_bytes": 5505024,
+        "hits": 412,
+        "evictions": 48,
+        "prefetch_unused": 0
+      }
+    ],
+    "peak_cache_bytes_sum": 5505024,
+    "peak_pending": 2,
+    "float_sha256": "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959",
+    "tiff_sha256": "fcf1a0abc6cbbd2b65ce5f9f1adf60a2ff1669e5f04bddfdef0d6dc9f1e6ef76",
+    "prefix": "remote-prefetch-0"
+  }
+]

@@ -1,0 +1,263 @@
+{
+  "evaluation_pixels": 297979,
+  "label_pixels_before_occupancy": 297979,
+  "excluded_empty": 0,
+  "positive": 33702,
+  "prevalence": 0.11310193000177865,
+  "exact_two_window_maps": true,
+  "modes": {
+    "split_local": {
+      "n": 1,
+      "median_seconds": 123.390516579,
+      "median_network_seconds": 35.40164355500002,
+      "requests": [
+        128
+      ],
+      "payload_bytes": [
+        221446144
+      ],
+      "absent_requests": [
+        4
+      ],
+      "median_app_cache_peak_bytes": 11010048,
+      "ap": 0.6358959902730708,
+      "auc": 0.8502839562326635,
+      "hashes": [
+        "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959"
+      ]
+    },
+    "fused": {
+      "n": 1,
+      "median_seconds": 99.76929605100003,
+      "median_network_seconds": 20.669338392000043,
+      "requests": [
+        64
+      ],
+      "payload_bytes": [
+        110723072
+      ],
+      "absent_requests": [
+        2
+      ],
+      "median_app_cache_peak_bytes": 5505024,
+      "ap": 0.6358959902730708,
+      "auc": 0.8502839562326635,
+      "hashes": [
+        "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959"
+      ]
+    },
+    "split_shared": {
+      "n": 1,
+      "median_seconds": 106.68565482700001,
+      "median_network_seconds": 20.235687103000146,
+      "requests": [
+        64
+      ],
+      "payload_bytes": [
+        110723072
+      ],
+      "absent_requests": [
+        2
+      ],
+      "median_app_cache_peak_bytes": 5505024,
+      "ap": 0.6358959902730708,
+      "auc": 0.8502839562326635,
+      "hashes": [
+        "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959"
+      ]
+    },
+    "fused_prefetch": {
+      "n": 1,
+      "median_seconds": 83.69898887599993,
+      "median_network_seconds": 28.348453053999492,
+      "requests": [
+        64
+      ],
+      "payload_bytes": [
+        110723072
+      ],
+      "absent_requests": [
+        2
+      ],
+      "median_app_cache_peak_bytes": 5505024,
+      "ap": 0.6358959902730708,
+      "auc": 0.8502839562326635,
+      "hashes": [
+        "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959"
+      ]
+    }
+  },
+  "comparisons": {
+    "split_local": {
+      "wall_reduction": 0.1914346514051316,
+      "payload_reduction": 0.5,
+      "request_reduction": 0.5
+    },
+    "split_shared": {
+      "wall_reduction": 0.06482932299769317,
+      "payload_reduction": 0.0,
+      "request_reduction": 0.0
+    },
+    "prefetch_vs_split_local": {
+      "wall_reduction": 0.32167405408006233,
+      "payload_reduction": 0.5,
+      "request_reduction": 0.5
+    },
+    "prefetch_vs_split_shared": {
+      "wall_reduction": 0.21546163810190733,
+      "payload_reduction": 0.0,
+      "request_reduction": 0.0
+    },
+    "prefetch_vs_fused": {
+      "wall_reduction": 0.16107467739158232,
+      "payload_reduction": 0.0,
+      "request_reduction": 0.0
+    }
+  },
+  "records": [
+    {
+      "trial": 0,
+      "mode": "split_local",
+      "method": "sparse2sym",
+      "seconds": 123.390516579,
+      "metrics": {
+        "requests": 128,
+        "bytes": 221446144,
+        "http_seconds": 35.40164355500002,
+        "absent_requests": 4,
+        "http_error_bytes": 1604
+      },
+      "caches": [
+        {},
+        {
+          "misses": 64,
+          "peak_bytes": 5505024,
+          "hits": 412,
+          "evictions": 48
+        },
+        {
+          "misses": 64,
+          "peak_bytes": 5505024,
+          "hits": 412,
+          "evictions": 48
+        }
+      ],
+      "peak_cache_bytes_sum": 11010048,
+      "opened_stores": 3,
+      "float_sha256": "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959",
+      "tiff_sha256": "fcf1a0abc6cbbd2b65ce5f9f1adf60a2ff1669e5f04bddfdef0d6dc9f1e6ef76",
+      "prefix": "remote-0-split_local",
+      "ap": 0.6358959902730708,
+      "auc": 0.8502839562326635,
+      "true_pos": 21795,
+      "false_pos": 21006,
+      "false_neg": 11907,
+      "true_neg": 243271,
+      "metric_audit_max_difference": 0.0
+    },
+    {
+      "trial": 1,
+      "mode": "fused",
+      "method": "sparse2fused",
+      "seconds": 99.76929605100003,
+      "metrics": {
+        "requests": 64,
+        "bytes": 110723072,
+        "http_seconds": 20.669338392000043,
+        "absent_requests": 2,
+        "http_error_bytes": 762
+      },
+      "caches": [
+        {},
+        {
+          "misses": 64,
+          "peak_bytes": 5505024,
+          "hits": 412,
+          "evictions": 48
+        }
+      ],
+      "peak_cache_bytes_sum": 5505024,
+      "opened_stores": 2,
+      "float_sha256": "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959",
+      "tiff_sha256": "fcf1a0abc6cbbd2b65ce5f9f1adf60a2ff1669e5f04bddfdef0d6dc9f1e6ef76",
+      "prefix": "remote-1-fused",
+      "ap": 0.6358959902730708,
+      "auc": 0.8502839562326635,
+      "true_pos": 21795,
+      "false_pos": 21006,
+      "false_neg": 11907,
+      "true_neg": 243271,
+      "metric_audit_max_difference": 0.0
+    },
+    {
+      "trial": 2,
+      "mode": "split_shared",
+      "method": "sparse2sym",
+      "seconds": 106.68565482700001,
+      "metrics": {
+        "requests": 64,
+        "bytes": 110723072,
+        "http_seconds": 20.235687103000146,
+        "absent_requests": 2,
+        "http_error_bytes": 802
+      },
+      "caches": [
+        {
+          "misses": 64,
+          "peak_bytes": 5505024,
+          "hits": 888,
+          "evictions": 48
+        }
+      ],
+      "peak_cache_bytes_sum": 5505024,
+      "opened_stores": 3,
+      "float_sha256": "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959",
+      "tiff_sha256": "fcf1a0abc6cbbd2b65ce5f9f1adf60a2ff1669e5f04bddfdef0d6dc9f1e6ef76",
+      "prefix": "remote-2-split_shared",
+      "ap": 0.6358959902730708,
+      "auc": 0.8502839562326635,
+      "true_pos": 21795,
+      "false_pos": 21006,
+      "false_neg": 11907,
+      "true_neg": 243271,
+      "metric_audit_max_difference": 0.0
+    },
+    {
+      "trial": 0,
+      "mode": "fused_prefetch",
+      "method": "sparse2fused",
+      "seconds": 83.69898887599993,
+      "metrics": {
+        "requests": 64,
+        "bytes": 110723072,
+        "http_seconds": 28.348453053999492,
+        "absent_requests": 2,
+        "http_error_bytes": 802
+      },
+      "caches": [
+        {
+          "prefetch_submitted": 64,
+          "peak_pending": 2,
+          "prefetch_used": 64,
+          "misses": 64,
+          "peak_bytes": 5505024,
+          "hits": 412,
+          "evictions": 48,
+          "prefetch_unused": 0
+        }
+      ],
+      "peak_cache_bytes_sum": 5505024,
+      "peak_pending": 2,
+      "float_sha256": "2cb1315a34caa64c2b8634cd38528c9803fe0d2930b5fc5bc8208a108045a959",
+      "tiff_sha256": "fcf1a0abc6cbbd2b65ce5f9f1adf60a2ff1669e5f04bddfdef0d6dc9f1e6ef76",
+      "prefix": "remote-prefetch-0",
+      "ap": 0.6358959902730708,
+      "auc": 0.8502839562326635,
+      "true_pos": 21795,
+      "false_pos": 21006,
+      "false_neg": 11907,
+      "true_neg": 243271,
+      "metric_audit_max_difference": 0.0
+    }
+  ]
+}

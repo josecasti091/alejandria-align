@@ -1,0 +1,43 @@
+{
+  "all_receipts_checked": true,
+  "trials": [
+    {
+      "prefix": "remote-0-split_local",
+      "unique_native_keys": 64,
+      "requests": 128,
+      "payload_bytes": 221446144,
+      "missing_fill_requests": 4,
+      "max_gets_per_key": 2,
+      "min_gets_per_key": 2
+    },
+    {
+      "prefix": "remote-1-fused",
+      "unique_native_keys": 64,
+      "requests": 64,
+      "payload_bytes": 110723072,
+      "missing_fill_requests": 2,
+      "max_gets_per_key": 1,
+      "min_gets_per_key": 1
+    },
+    {
+      "prefix": "remote-2-split_shared",
+      "unique_native_keys": 64,
+      "requests": 64,
+      "payload_bytes": 110723072,
+      "missing_fill_requests": 2,
+      "max_gets_per_key": 1,
+      "min_gets_per_key": 1
+    },
+    {
+      "prefix": "remote-prefetch-0",
+      "unique_native_keys": 64,
+      "requests": 64,
+      "payload_bytes": 110723072,
+      "missing_fill_requests": 2,
+      "max_gets_per_key": 1,
+      "min_gets_per_key": 1
+    }
+  ],
+  "total_get_receipts_checked": 320,
+  "total_ct_payload_bytes": 553615360
+}

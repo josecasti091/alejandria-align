@@ -1,0 +1,52 @@
+{
+  "mission": "ALIGN V8.1 remote streaming validation (private)",
+  "frozen_before_test_utc": "2026-12-28T11:14:00Z",
+  "object": "PHerc0841/w00",
+  "volume": "20260319124803, original 2.403um, native level 2",
+  "source": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/surface-volumes/2.403um-0.22m-77keV-volume-20260319124803.zarr/",
+  "roi_yx_level2": [
+    2560,
+    2944
+  ],
+  "roi_h_w": [
+    1024,
+    1024
+  ],
+  "reason": "8x8 source chunks; expands fixed V7/V8 crops 256 and 512; no selection by new model scores; same physical segment not independent generalization",
+  "source_expected_shape": [
+    109,
+    4115,
+    4640
+  ],
+  "source_chunk_shape": [
+    109,
+    128,
+    128
+  ],
+  "pool": "native [13:97], 84 real planes -> 21 rounded float32 means of 4; same official preparer; source uncompressed",
+  "patch": [
+    128,
+    128
+  ],
+  "stride": 64,
+  "direction": "forward array order, inherited comparison only",
+  "settings": "official pinned V8 inference code, CPU FP32, 3 threads, Hann blend, workers 0, batch-size 1, no compilation",
+  "primary": "same 2-window map, V7 two independent reader-local 16-chunk LRU caches vs V8 one 16-chunk LRU, real HTTP GET from public source, no local source reads inside timed trials. Fair comparator V7 split with same shared LRU (16 chunks) across its readers. This is a new bounded on-demand Zarr adapter, original raw remote store not a remote prepared dataset.",
+  "controls": "single official default one center window with same 16-chunk LRU if possible. No claim of superiority to single unless supported.",
+  "order": [
+    "split_local",
+    "fused",
+    "split_shared",
+    "single",
+    "split_shared",
+    "fused",
+    "split_local"
+  ],
+  "gate": "exact float and uint8 output equality among all two-window modes; measure actual GET bytes/count, cache hits, wall including streaming preparation inference and TIFF output. Aim at >=20% median wall reduction over split-local, >=50% GET reduction, report shared-cache comparison even if equal/negative; not extrapolate to GPU/whole scroll. If shared cache eliminates advantage, say so. Disclose all timing trials; if resource limit prevents repeat, first round descriptive.",
+  "limits": "64 source chunks per reference acquisition; no whole-volume reads; cap 300 GETs per timed run, only bounded exact source paths, 0 euros, no submission or publishing. No raw data redistrib.",
+  "amendment_before_inference": "Initial reference acquisition reached 60/64 and stopped at 404. Exact public S3 GET confirmed NoSuchKey for 2/0/27/29 and 2/0/27/30. Source .zarray explicitly has fill_value 0. No inference or scoring occurred. Preserve same 1024 ROI, treat only these verified absent chunks as Zarr declared fill (not CT), exclude from occupancy; count HTTP 404 separately and check it remains 404. Any other missing key or changed status aborts.",
+  "confirmed_absent_keys": [
+    "2/0/27/29",
+    "2/0/27/30"
+  ]
+}

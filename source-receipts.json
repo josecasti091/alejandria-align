@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/inklabels.zarr/2/zarr.json",
+    "path": "source-meta/inklabels-2_zarr.json",
+    "sha256": "93b80ecf0be5989dd05f1982e9ff47d3bbf8644ce20de75fbac3b28fe73f2c87",
+    "bytes": 1214
+  },
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/inklabels.zarr/2/c/0/0",
+    "path": "raw/inklabels-l2-shard",
+    "sha256": "a358449405e494e5aeb8906e0793f8dec741a60dbb26fa4bc58d05c6220a7923",
+    "bytes": 10381
+  },
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr/2/zarr.json",
+    "path": "source-meta/supervision-2_zarr.json",
+    "sha256": "93b80ecf0be5989dd05f1982e9ff47d3bbf8644ce20de75fbac3b28fe73f2c87",
+    "bytes": 1214
+  },
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr/2/c/0/0",
+    "path": "raw/supervision-l2-shard",
+    "sha256": "81ae85d1cb7db283791aca23647004f12f66d2479d14dbb364869d559fc2347e",
+    "bytes": 8634
+  },
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/validation.zarr/2/zarr.json",
+    "path": "source-meta/validation-2_zarr.json",
+    "sha256": "93b80ecf0be5989dd05f1982e9ff47d3bbf8644ce20de75fbac3b28fe73f2c87",
+    "bytes": 1214
+  },
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/ink-labels/2.403um-volume-20260319124803/20260918/validation.zarr/2/c/0/0",
+    "path": "raw/validation-l2-shard",
+    "sha256": "187e3a38000ed3f469d774de882caa8d25f18a676b3f499a41e3452cbc1015f7",
+    "bytes": 10631
+  },
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/surface-volumes/2.403um-0.22m-77keV-volume-20260319124803.zarr/2/.zarray",
+    "path": "source-meta/render-2_zarray",
+    "sha256": "5f81cdd4f897533d17bebc1a20c8a4c8d86cba92f8d540f751c29c2d07851b65",
+    "bytes": 206
+  },
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/surface-volumes/2.403um-0.22m-77keV-volume-20260319124803.zarr/.zattrs",
+    "path": "source-meta/render-zattrs",
+    "sha256": "ab53f221f3a1e6ce021e36c97aacff02e208726bb374dcb1d3d787cc4374a8a8",
+    "bytes": 3486
+  },
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/surface-volumes/2.403um-0.22m-77keV-volume-20260319124803.zarr/2/0/24/23",
+    "path": "raw/render-2-0-24-23",
+    "sha256": "630089000403b3baf3b6c6a745acaa062be110b1176edef7acbda86c554d77a7",
+    "bytes": 1785856
+  },
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/surface-volumes/2.403um-0.22m-77keV-volume-20260319124803.zarr/2/0/24/24",
+    "path": "raw/render-2-0-24-24",
+    "sha256": "3b52c1f958f67817b2a6d35a3097a8468e6acdc3cdd373b81741016a50ac3e56",
+    "bytes": 1785856
+  },
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/surface-volumes/2.403um-0.22m-77keV-volume-20260319124803.zarr/2/0/25/23",
+    "path": "raw/render-2-0-25-23",
+    "sha256": "521f1d262f363c425e82c802856952197854bb2e6413808866f22a5216bc6462",
+    "bytes": 1785856
+  },
+  {
+    "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/surface-volumes/2.403um-0.22m-77keV-volume-20260319124803.zarr/2/0/25/24",
+    "path": "raw/render-2-0-25-24",
+    "sha256": "771cb1607aeaa61af1626007189badec4ec75456de940ed9ea5b6389375cde0e",
+    "bytes": 1785856
+  }
+]

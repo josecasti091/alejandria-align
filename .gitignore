@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.tif
+*.tiff
+*.npy
+*.npz
+*.zarr/
+*.pth
+*.partial
+raw/
+source-meta/
+worktree/
+original/
